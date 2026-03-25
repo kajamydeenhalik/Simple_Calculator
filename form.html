@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        small {
+            color: red;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Form Validation</h2>
+    <form onsubmit="validate(event)">
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="name1">
+        <small id="nameerror"></small>
+        <br>
+
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="pass">
+        <small id="passworderror"></small>
+        <br>
+
+        <label for="mail">Email:</label>
+        <input type="text" name="mail" id="mail1">
+        <small id="mailerror"></small>
+        <br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script src="form.js"></script>
+</body>
+</html>

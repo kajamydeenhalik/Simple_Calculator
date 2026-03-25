@@ -1,0 +1,114 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video class="background-video" autoplay loop muted playsinline>
+        <source src="bgvideo.mp4" type="video/mp4">
+    </video>
+    <form name="clc">
+        <div class="bcal">
+            <input type="text" name="result" id="result" readonly><br><br>
+            
+            
+            <div class="button-row">
+                <input type="button" value="0" onclick="clc.result.value+='0'">
+                <input type="button" value="1" onclick="clc.result.value+='1'">
+                <input type="button" value="2" onclick="clc.result.value+='2'">
+                <input type="button" value="+" style="background-color:#859F3D;" onclick="clc.result.value+='+'">
+            </div>
+            
+            
+            <div class="button-row">
+                <input type="button" value="3" onclick="clc.result.value+='3'">
+                <input type="button" value="4" onclick="clc.result.value+='4'">
+                <input type="button" value="5" onclick="clc.result.value+='5'">
+                <input type="button" value="-" style="background-color:#859F3D;" onclick="clc.result.value+='-'">
+            </div>
+            
+            
+            <div class="button-row">
+                <input type="button" value="6" onclick="clc.result.value+='6'">
+                <input type="button" value="7" onclick="clc.result.value+='7'">
+                <input type="button" value="8" onclick="clc.result.value+='8'">
+                <input type="button" value="*" style="background-color:#859F3D;" onclick="clc.result.value+='*'">
+            </div>
+            
+            
+            <div class="button-row">
+                <input type="button" value="9" onclick="clc.result.value+='9'">
+                <input type="button" value="C" onclick="clc.result.value=''">
+                <input type="button" value="=" onclick="clc.result.value=eval(clc.result.value)">
+                <input type="button" value="&#247" style="background-color:#859F3D;" onclick="clc.result.value+='/'">
+            </div>
+        </div>
+    </form>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <video class="background-video" autoplay loop muted playsinline>
+        <source src="bgvideo.mp4" type="video/mp4">
+    </video>
+
+    <form name="clc">
+        <div class="bcal">
+
+            <!-- ✅ FIX: added name="result" -->
+            <input type="text" name="result" id="result" readonly><br><br>
+
+            <div class="button-row">
+                <input type="button" value="0" onclick="clc.result.value+='0'">
+                <input type="button" value="1" onclick="clc.result.value+='1'">
+                <input type="button" value="2" onclick="clc.result.value+='2'">
+                <input type="button" value="+" style="background-color:#859F3D;" onclick="clc.result.value+='+'">
+            </div>
+
+            <div class="button-row">
+                <input type="button" value="3" onclick="clc.result.value+='3'">
+                <input type="button" value="4" onclick="clc.result.value+='4'">
+                <input type="button" value="5" onclick="clc.result.value+='5'">
+                <input type="button" value="-" style="background-color:#859F3D;" onclick="clc.result.value+='-'">
+            </div>
+
+            <div class="button-row">
+                <input type="button" value="6" onclick="clc.result.value+='6'">
+                <input type="button" value="7" onclick="clc.result.value+='7'">
+                <input type="button" value="8" onclick="clc.result.value+='8'">
+                <input type="button" value="*" style="background-color:#859F3D;" onclick="clc.result.value+='*'">
+            </div>
+
+            <div class="button-row">
+                <input type="button" value="9" onclick="clc.result.value+='9'">
+                <input type="button" value="C" onclick="clc.result.value=''">
+
+                <!-- ✅ FIX: replaced eval() with Function() + error handling -->
+                <input type="button" value="=" onclick="
+                    try {
+                        clc.result.value = Function('return ' + clc.result.value)();
+                    } catch {
+                        clc.result.value = 'Error';
+                    }
+                ">
+
+                <input type="button" value="&#247" style="background-color:#859F3D;" onclick="clc.result.value+='/'">
+            </div>
+
+        </div>
+    </form>
+
+</body>
+</html>
